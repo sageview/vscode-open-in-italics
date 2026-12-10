@@ -1,0 +1,7 @@
+.github/**
+src/**
+out/test/**
+tsconfig.json
+CLAUDE.md
+.gitignore
+*.vsix

@@ -1,0 +1,35 @@
+// Pure logic (no `vscode` import) so it can be unit-tested with node:test.
+import * as path from "node:path";
+
+/** The extensions Italics itself accepts (`is_md_file` in the app). */
+export const MD_EXTS = [".md", ".markdown", ".mdown", ".mkd"];
+
+export const BUNDLE_ID = "com.useitalics.app";
+export const UNINSTALL_KEY = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Italics";
+
+export function isMarkdownPath(p: string): boolean {
+  const lower = p.toLowerCase();
+  return MD_EXTS.some((e) => lower.endsWith(e));
+}
+
+/** One value from `reg query` output (`    Name    REG_SZ    value`). The installer quotes InstallLocation. */
+export function parseRegValue(output: string, name: string): string | undefined {
+  const m = output.match(new RegExp(`^\\s*${name}\\s+REG_\\w+\\s+(.*)$`, "m"));
+  return m?.[1].trim().replace(/^"(.*)"$/, "$1") || undefined;
+}
+
+/** Where to look for italics.exe, in order: the user's setting, the installer's registry key, the default install folder. */
+export function windowsCandidates(customPath: string, regOutput: string, localAppData: string | undefined): string[] {
+  const list: string[] = [];
+  if (customPath) list.push(customPath);
+  const dir = parseRegValue(regOutput, "InstallLocation");
+  const bin = parseRegValue(regOutput, "MainBinaryName");
+  if (dir && bin) list.push(path.win32.join(dir, bin));
+  if (localAppData) list.push(path.win32.join(localAppData, "Italics", "italics.exe"));
+  return list;
+}
+
+/** The `open` arguments on a Mac: by bundle ID (finds the app wherever it's installed) unless the user set a path. */
+export function macOpenArgs(customPath: string, files: string[]): string[] {
+  return customPath ? ["-a", customPath, ...files] : ["-b", BUNDLE_ID, ...files];
+}

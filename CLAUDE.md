@@ -1,0 +1,23 @@
+# Open in Italics (VS Code extension) - agent notes
+
+The plan, decisions and open questions live in the Italics app repo:
+`C:\Users\dan\projects\useitalics-app\docs\superpowers\plans\2026-12-09-155-vscode-extension.md`.
+
+## Commands
+
+* `npm test`: compile (`tsc`) and run the unit tests (`node:test`, `src/test/`)
+* `npm run compile`: compile only, to `out/`
+* `npx vsce package`: build the `.vsix`
+* Try it in VS Code: open this folder, press F5 (Extension Development Host)
+
+## Rules
+
+* npm, not pnpm (vsce has trouble with pnpm's layout). No runtime dependencies, no bundler.
+* `@types/vscode` stays pinned to the `engines.vscode` minimum; vsce refuses a newer one.
+* Launch Italics with `execFile`/`spawn`, never a shell: paths can contain spaces, quotes, `&`.
+* Supported extensions must match the app's `is_md_file` (`MD_EXTS` in `src/core.ts` and the
+  `when` clauses in `package.json`). Add one only after the app accepts it.
+* `.github/workflows/publish.yml` is named in the Marketplace Trusted Publishing policy; don't
+  rename it. Publishing (pushing a `v*` tag) is public: only with Dan's OK.
+* The README is the Marketplace listing and ships to Open VSX too: plain how-to copy, no
+  mentions of other editors or of Open VSX (Marketplace policy §3(b), see the plan).

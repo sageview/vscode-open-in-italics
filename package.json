@@ -1,0 +1,129 @@
+{
+  "name": "open-in-italics",
+  "displayName": "Italics: Open Markdown in Italics",
+  "description": "Open Markdown files in the Italics desktop app with one click.",
+  "version": "1.0.0",
+  "publisher": "useitalics",
+  "license": "MIT",
+  "pricing": "Free",
+  "homepage": "https://useitalics.com/?utm_source=vscode&utm_medium=extension&utm_campaign=open-in-italics",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sageview/vscode-open-in-italics"
+  },
+  "bugs": {
+    "url": "https://github.com/sageview/vscode-open-in-italics/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "italics.openInItalics",
+        "title": "Open in Italics",
+        "category": "Italics",
+        "icon": "$(link-external)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "italics.openInItalics",
+          "when": "resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "italics.openInItalics",
+          "when": "(resourceScheme == file || resourceScheme == vscode-remote) && resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i",
+          "group": "navigation@90"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "italics.openInItalics",
+          "when": "(resourceScheme == file || resourceScheme == vscode-remote) && resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i",
+          "group": "navigation@90"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "italics.openInItalics",
+          "when": "(resourceScheme == file || resourceScheme == vscode-remote) && resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Italics",
+      "properties": {
+        "italics.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Path to the Italics app, if it isn't found on its own (Windows: `italics.exe`; Mac: `Italics.app`). Leave empty to find it automatically."
+        },
+        "italics.showStatusBarItem": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Italics item in the status bar when a Markdown file is open."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "openInItalics",
+        "title": "Open Markdown in Italics",
+        "description": "Open your Markdown files in the Italics desktop app.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Markdown file in Italics",
+            "description": "Right-click a Markdown file in the Explorer, or its editor tab, and choose **Open in Italics**. The button at the top right of a Markdown file, the Italics item in the status bar, and **Italics: Open in Italics** in the Command Palette do the same.",
+            "media": {
+              "markdown": "walkthrough/open.md"
+            },
+            "completionEvents": [
+              "onCommand:italics.openInItalics"
+            ]
+          },
+          {
+            "id": "get",
+            "title": "Get Italics",
+            "description": "This extension launches the Italics desktop app for Windows and Mac, which you install separately.\n[Download Italics](https://useitalics.com/?utm_source=vscode&utm_medium=extension&utm_campaign=open-in-italics)",
+            "media": {
+              "markdown": "walkthrough/get.md"
+            },
+            "completionEvents": [
+              "onLink:https://useitalics.com/?utm_source=vscode&utm_medium=extension&utm_campaign=open-in-italics"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "tsc -p . && node --test \"out/test/*.test.js\"",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.4.0",
+    "typescript": "^5.9.3"
+  }
+}

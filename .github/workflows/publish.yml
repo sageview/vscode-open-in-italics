@@ -1,0 +1,30 @@
+# Publishes to the VS Code Marketplace and Open VSX when a version tag (v1.0.0) is pushed.
+# The filename must stay publish.yml: the Marketplace Trusted Publishing policy names it.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Marketplace Trusted Publishing (no stored token)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Tag matches package.json version
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npx vsce package --out italics.vsix
+      - name: Publish to the VS Code Marketplace
+        run: npx vsce publish --oidc --packagePath italics.vsix
+      - name: Publish to Open VSX
+        run: npx ovsx publish --packagePath italics.vsix -p "$OVSX_PAT"
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
