@@ -5,3 +5,6 @@ tsconfig.json
 CLAUDE.md
 .gitignore
 *.vsix
+images/**
+!images/icon.png
+listing/**

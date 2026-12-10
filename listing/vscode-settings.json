@@ -1,0 +1,17 @@
+{
+  "workbench.colorTheme": "Dark Modern",
+  "workbench.startupEditor": "none",
+  "workbench.tips.enabled": false,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "chat.commandCenter.enabled": false,
+  "chat.disableAIFeatures": true,
+  "telemetry.telemetryLevel": "off",
+  "update.mode": "none",
+  "security.workspace.trust.enabled": false,
+  "editor.minimap.enabled": false,
+  "window.zoomLevel": 0.5,
+  "workbench.layoutControl.enabled": false,
+  "window.commandCenter": false,
+  "git.enabled": false,
+  "editor.wordWrap": "on"
+}

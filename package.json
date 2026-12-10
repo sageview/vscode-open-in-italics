@@ -2,6 +2,23 @@
   "name": "open-in-italics",
   "displayName": "Italics: Open Markdown in Italics",
   "description": "Open Markdown files in the Italics desktop app with one click.",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1f74e0",
+    "theme": "dark"
+  },
+  "keywords": [
+    "markdown",
+    "md",
+    "wysiwyg",
+    "markdown editor",
+    "markdown viewer",
+    "document",
+    "writing",
+    "reader",
+    "open in app",
+    "italics"
+  ],
   "version": "1.0.0",
   "publisher": "useitalics",
   "license": "MIT",
