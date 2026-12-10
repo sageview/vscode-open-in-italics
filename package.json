@@ -36,6 +36,14 @@
         "icon": "$(link-external)"
       }
     ],
+    "keybindings": [
+      {
+        "command": "italics.openInItalics",
+        "key": "ctrl+k i",
+        "mac": "cmd+k i",
+        "when": "resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i && !notebookEditorFocused"
+      }
+    ],
     "menus": {
       "commandPalette": [
         {
