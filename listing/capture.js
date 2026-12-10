@@ -8,7 +8,7 @@
 //      code --user-data-dir WORK/ud --extensions-dir WORK/ex --install-extension WORK/italics.vsix
 //   3. node listing/capture.js WORK OUT   (needs the playwright package; global install is fine)
 //
-// The Italics shots (italics-light/dark.png, the GIF's last frame) are the app's own store screenshots.
+// The Italics shots (italics-light/dark.png, the GIF's last frame) come from the Italics app; see CLAUDE.md.
 const { _electron } = require(process.env.PLAYWRIGHT || "playwright");
 const path = require("path");
 const S = process.argv[2];

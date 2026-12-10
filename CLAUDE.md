@@ -29,7 +29,11 @@ The plan, decisions and open questions live in the Italics app repo:
   Only `images/icon.png` ships inside the `.vsix`.
 * Re-take the VS Code screenshots with `listing/capture.js` (steps at its top), then
   `python listing/annotate.py OUT` to draw the red ring and arrow on the title-button shot. The Italics
-  light screenshot and the GIF's last frame are the app repo's
-  `docs/marketing/ms-store-assets_2026-11-24/01-clean-document.png`. The dark one is
-  `listing/italics-dark-source.png`: the same file captured from the real app (dark, 100% zoom, Windows display scale 100% to match the light shot,
-  1586x993 window) on 2026-12-10, with Dan's other tabs painted out and its tab moved first.
+  light screenshot is the app repo's
+  `docs/marketing/ms-store-assets_2026-11-24/01-clean-document.png`. The dark one, also the
+  GIF's last frame (dark to match VS Code), is `listing/italics-dark-source.png`: the same file
+  captured from the real app (dark, 100% zoom, Windows display scale 100% to match the light
+  shot, 1586x993 window) on 2026-12-10, with Dan's other tabs painted out and its tab moved first.
+* `images/demo.gif`: capture.js's `frame-1-editor.png` (1.5 s), `context-menu.png` (2.2 s), then
+  `listing/italics-dark-source.png` (3 s), each resized to 1280x801 (LANCZOS), quantized to 256
+  colors without dither, looping.
