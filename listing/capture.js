@@ -55,6 +55,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await btn.hover();
   await sleep(1800);
   await shot(app, path.join(OUT, "title-button.png"));
+  // The button's box in captured pixels, for the red ring drawn by listing/annotate.py.
+  const box = await btn.evaluate((el) => {
+    const r = el.getBoundingClientRect(), k = window.devicePixelRatio;
+    return { x: r.x * k, y: r.y * k, w: r.width * k, h: r.height * k };
+  });
+  require("fs").writeFileSync(path.join(OUT, "title-button.json"), JSON.stringify(box));
 
   // Explorer right-click menu.
   await page.mouse.move(640, 500);

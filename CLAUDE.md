@@ -27,6 +27,7 @@ The plan, decisions and open questions live in the Italics app repo:
 * `README.md` is the listing page. Its images live in `images/` and are served from GitHub
   (vsce rewrites the relative links to `raw/HEAD`), so push the images before tagging a release.
   Only `images/icon.png` ships inside the `.vsix`.
-* Re-take the VS Code screenshots with `listing/capture.js` (steps at its top). The Italics
+* Re-take the VS Code screenshots with `listing/capture.js` (steps at its top), then
+  `python listing/annotate.py OUT` to draw the red ring and arrow on the title-button shot. The Italics
   screenshots and the GIF's last frame come from the app repo's
   `docs/marketing/ms-store-assets_2026-11-24/` (`01-clean-document.png`, `08-dark-mode.png`).
