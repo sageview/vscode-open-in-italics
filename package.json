@@ -120,7 +120,7 @@
           {
             "id": "open",
             "title": "Open a Markdown file in Italics",
-            "description": "Right-click a Markdown file in the Explorer, or its editor tab, and choose **Open in Italics**. The button at the top right of a Markdown file, the Italics item in the status bar, and **Italics: Open in Italics** in the Command Palette do the same.",
+            "description": "Right-click a Markdown file in the Explorer, or its editor tab, and choose **Open in Italics**. The button at the top right of a Markdown file, the Italics item in the status bar, **Italics: Open in Italics** in the Command Palette, and **Ctrl+K I** (**Cmd+K I** on Mac) do the same.",
             "media": {
               "markdown": "walkthrough/open.md"
             },
