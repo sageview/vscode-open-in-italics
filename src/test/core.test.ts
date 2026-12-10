@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import * as assert from "node:assert/strict";
-import { isMarkdownPath, macOpenArgs, parseRegValue, windowsCandidates } from "../core";
+import { cleanPath, isMarkdownPath, macOpenArgs, parseRegValue, windowsCandidates } from "../core";
 
 // Real `reg query` output from an Italics 0.3.1 install.
 const REG = `
@@ -31,6 +31,12 @@ test("windowsCandidates: setting first, then registry, then the default folder",
   ]);
   assert.deepEqual(windowsCandidates("", "", "C:\\LAD"), ["C:\\LAD\\Italics\\italics.exe"]);
   assert.deepEqual(windowsCandidates("", "", undefined), []);
+});
+
+test("cleanPath drops the quotes Windows' Copy as path adds", () => {
+  assert.equal(cleanPath(' "C:\\Apps\\italics.exe" '), "C:\\Apps\\italics.exe");
+  assert.equal(cleanPath("/Applications/Italics.app"), "/Applications/Italics.app");
+  assert.equal(cleanPath(""), "");
 });
 
 test("macOpenArgs uses the bundle ID unless a path is set", () => {

@@ -26,6 +26,11 @@
   "activationEvents": [
     "onLanguage:markdown"
   ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
@@ -41,20 +46,20 @@
         "command": "italics.openInItalics",
         "key": "ctrl+k i",
         "mac": "cmd+k i",
-        "when": "resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i && !notebookEditorFocused"
+        "when": "(resourceScheme == file || resourceScheme == vscode-remote) && resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i && !filesExplorerFocus && !terminalFocus && !notebookEditorFocused"
       }
     ],
     "menus": {
       "commandPalette": [
         {
           "command": "italics.openInItalics",
-          "when": "resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i"
+          "when": "(resourceScheme == file || resourceScheme == vscode-remote) && resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i"
         }
       ],
       "explorer/context": [
         {
           "command": "italics.openInItalics",
-          "when": "(resourceScheme == file || resourceScheme == vscode-remote) && resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i",
+          "when": "(resourceScheme == file || resourceScheme == vscode-remote) && resourceExtname =~ /^\\.(md|markdown|mdown|mkd)$/i && !explorerResourceIsFolder",
           "group": "navigation@90"
         }
       ],

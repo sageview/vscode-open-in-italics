@@ -12,10 +12,15 @@ export function isMarkdownPath(p: string): boolean {
   return MD_EXTS.some((e) => lower.endsWith(e));
 }
 
+/** Trims and drops surrounding quotes (Windows "Copy as path" adds them; so does the installer's registry value). */
+export function cleanPath(p: string): string {
+  return p.trim().replace(/^"(.*)"$/, "$1");
+}
+
 /** One value from `reg query` output (`    Name    REG_SZ    value`). The installer quotes InstallLocation. */
 export function parseRegValue(output: string, name: string): string | undefined {
   const m = output.match(new RegExp(`^\\s*${name}\\s+REG_\\w+\\s+(.*)$`, "m"));
-  return m?.[1].trim().replace(/^"(.*)"$/, "$1") || undefined;
+  return (m && cleanPath(m[1])) || undefined;
 }
 
 /** Where to look for italics.exe, in order: the user's setting, the installer's registry key, the default install folder. */
