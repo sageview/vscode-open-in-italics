@@ -4,7 +4,7 @@ import * as path from "node:path";
 /** The extensions Italics itself accepts (`is_md_file` in the app). */
 export const MD_EXTS = [".md", ".markdown", ".mdown", ".mkd"];
 
-export const BUNDLE_ID = "com.useitalics.app";
+export const BUNDLE_ID = "com.sageview.italics"; // the Mac build's id (useitalics-app src-tauri/tauri.macos.conf.json), not the Windows one
 export const UNINSTALL_KEY = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Italics";
 
 export function isMarkdownPath(p: string): boolean {

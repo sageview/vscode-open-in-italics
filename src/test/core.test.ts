@@ -40,6 +40,6 @@ test("cleanPath drops the quotes Windows' Copy as path adds", () => {
 });
 
 test("macOpenArgs uses the bundle ID unless a path is set", () => {
-  assert.deepEqual(macOpenArgs("", ["/a b.md", "/c.md"]), ["-b", "com.useitalics.app", "/a b.md", "/c.md"]);
+  assert.deepEqual(macOpenArgs("", ["/a b.md", "/c.md"]), ["-b", "com.sageview.italics", "/a b.md", "/c.md"]);
   assert.deepEqual(macOpenArgs("/Apps/Italics.app", ["/a.md"]), ["-a", "/Apps/Italics.app", "/a.md"]);
 });
