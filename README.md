@@ -2,7 +2,7 @@
 
 Open the Markdown file you're working on in [Italics](https://useitalics.com/?utm_source=vscode&utm_medium=extension&utm_campaign=open-in-italics), a desktop app that shows Markdown as a formatted document you can read and edit.
 
-**This extension launches the Italics desktop app, which you install separately** from [useitalics.com](https://useitalics.com/?utm_source=vscode&utm_medium=extension&utm_campaign=open-in-italics) (free trial available). Italics runs on Windows and Mac.
+**This extension launches the Italics desktop app, which you install separately** from [useitalics.com](https://useitalics.com/?utm_source=vscode&utm_medium=extension&utm_campaign=open-in-italics). Viewing Markdown as clean documents is always free. There's a free trial of editing Markdown in WYSIWYG. Italics runs on Windows and Mac.
 
 ![Right-click a Markdown file, choose Open in Italics, and the file opens in Italics](images/demo.gif)
 
